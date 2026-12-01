@@ -1,0 +1,40 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ feat/JAC-1-user-service, main ]
+  pull_request:
+    branches: [ feat/JAC-1-user-service, main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Cache Maven packages
+        uses: actions/cache@v3
+        with:
+          path: ~/.m2
+          key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
+          restore-keys: ${{ runner.os }}-m2
+
+      - name: Build with Maven
+        working-directory: ./user-service
+        run: mvn clean package -DskipTests
+
+      - name: Run tests
+        working-directory: ./user-service
+        run: mvn test
+
+      - name: Build Docker image
+        working-directory: ./user-service
+        run: docker build -t user-service:latest .
