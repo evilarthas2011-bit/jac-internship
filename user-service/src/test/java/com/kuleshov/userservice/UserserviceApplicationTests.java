@@ -10,12 +10,6 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 @Testcontainers
 class UserserviceApplicationTests {
 
-	@Container
-	static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:15-alpine")
-			.withDatabaseName("testdb")
-			.withUsername("test")
-			.withPassword("test");
-
 	@Test
 	void contextLoads() {
 	}
