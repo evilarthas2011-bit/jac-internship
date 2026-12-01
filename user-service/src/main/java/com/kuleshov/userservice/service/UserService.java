@@ -6,6 +6,7 @@ import com.kuleshov.userservice.entity.User;
 import com.kuleshov.userservice.exception.UserAlreadyExistsException;
 import com.kuleshov.userservice.exception.UserNotFoundException;
 import com.kuleshov.userservice.repository.UserRepository;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -67,5 +68,8 @@ public class UserService {
                 user.getEmail(),
                 user.getFirstName(),
                 user.getLastName());
+    }
+
+    public UserResponse updateUser(Long id, @Valid UserCreateRequest request) {
     }
 }
